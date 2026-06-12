@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Consultation Prénatale (CPN) XForm — MSP Algeria Protocol 2019 -->
+<h:html xmlns:h="http://www.w3.org/1999/xhtml"
+        xmlns:xf="http://www.w3.org/2002/xforms"
+        xmlns:jr="http://openrosa.org/javarosa">
+
+  <h:head>
+    <h:title>Consultation Prénatale — CPN</h:title>
+    <xf:model>
+      <xf:instance>
+        <root id="cpn_consultation">
+          <meta>
+            <instanceID/>
+            <visitDate/>
+            <nni_patient/>
+            <wilaya_code/>
+            <commune_code/>
+            <epsp_code/>
+          </meta>
+
+          <!-- Section 1: Patient Identification -->
+          <patient>
+            <nom/>
+            <prenom/>
+            <date_naissance/>
+            <telephone/>
+            <adresse/>
+          </patient>
+
+          <!-- Section 2: Antécédents obstétriques -->
+          <obstetrique>
+            <gestite/>
+            <parite/>
+            <derniere_grossesse_date/>
+            <complications_anterieures/>
+          </obstetrique>
+
+          <!-- Section 3: Examen clinique -->
+          <examen>
+            <terme_semaines/>
+            <poids_kg/>
+            <tension_sys/>
+            <tension_dia/>
+            <hauteur_uterine/>
+            <bcf_present/>
+            <oedemes/>
+          </examen>
+
+          <!-- Section 4: Examens complémentaires -->
+          <biologie>
+            <nfs_fait/>
+            <groupe_sanguin/>
+            <rhesus/>
+            <glycemie/>
+            <albuminurie/>
+          </biologie>
+
+          <!-- Section 5: Vaccinations -->
+          <vaccins>
+            <vat_dose/>
+            <vat_date/>
+          </vaccins>
+
+          <!-- Section 6: Décision -->
+          <decision>
+            <prochain_rdv/>
+            <orientation>
+              <code/><!-- normal, reference_maternite, urgence -->
+              <motif/>
+            </orientation>
+          </decision>
+        </root>
+      </xf:instance>
+
+      <xf:bind nodeset="/root/meta/instanceID"
+               calculate="concat('uuid:', uuid())" readonly="true"/>
+      <xf:bind nodeset="/root/examen/terme_semaines"
+               type="integer" constraint=". >= 1 and . <= 44"
+               jr:constraintMsg="الأسابيع يجب أن تكون بين 1 و 44"/>
+      <xf:bind nodeset="/root/examen/poids_kg"
+               type="decimal" constraint=". >= 35 and . <= 150"/>
+    </xf:model>
+  </h:head>
+
+  <h:body>
+    <xf:group ref="/root/patient">
+      <xf:label xml:lang="fr">Identification de la patiente</xf:label>
+      <xf:label xml:lang="ar">تعريف المريضة</xf:label>
+      <xf:input ref="nom"><xf:label>Nom / الاسم</xf:label></xf:input>
+      <xf:input ref="prenom"><xf:label>Prénom / اللقب</xf:label></xf:input>
+    </xf:group>
+  </h:body>
+</h:html>
