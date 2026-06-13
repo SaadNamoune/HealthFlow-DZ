@@ -1,14 +1,7 @@
 name: Helm Template Validation
 
 on:
-  push:
-    paths:
-      - 'scripts/build/helm/**'
-      - '.github/workflows/helm-validation.yml'
-  pull_request:
-    paths:
-      - 'scripts/build/helm/**'
-      - '.github/workflows/helm-validation.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

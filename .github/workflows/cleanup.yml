@@ -1,8 +1,7 @@
 name: Delete old published artefacts
 
 on:
-  schedule:
-    - cron:  '0 3 * * *' # Run every day at 3am
+  workflow_dispatch:
 
 permissions:
   contents: read

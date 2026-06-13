@@ -2,18 +2,6 @@ name: Release notes generator
 
 on:
   workflow_dispatch:
-    inputs:
-      milestone:
-        description: 'Milestone to build release notes from'
-        type: string
-        required: true
-      skip_commit_checks:
-        description: 'Skip commit checks - empty string means run checks'
-        default: ''
-        type: choice
-        options:
-          - ''
-          - '--skip-commit-validation'
 
 permissions:
   contents: read

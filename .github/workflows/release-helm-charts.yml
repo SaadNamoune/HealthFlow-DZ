@@ -1,9 +1,7 @@
 name: Release Helm Charts
 
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write  # Required to attach files to GitHub releases
